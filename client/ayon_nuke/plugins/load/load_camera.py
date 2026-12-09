@@ -53,7 +53,8 @@ class AlembicCameraLoader(load.LoaderPlugin):
             "version": version_entity["version"],
         }
         for k in ["source", "fps"]:
-            data_imprint[k] = version_attributes[k]
+            if k in version_attributes:
+                data_imprint[k] = version_attributes[k]
 
         # getting file path
         file = self.filepath_from_context(context).replace("\\", "/")
@@ -140,10 +141,9 @@ class AlembicCameraLoader(load.LoaderPlugin):
             "version": version_entity["version"],
             "project_name": context["project"]["name"],
         }
-
-        # add attributes from the version to imprint to metadata knob
         for k in ["source", "fps"]:
-            data_imprint[k] = version_attributes[k]
+            if k in version_attributes:
+                data_imprint[k] = version_attributes[k]
 
         # getting file path
         file = get_representation_path(repre_entity).replace("\\", "/")
